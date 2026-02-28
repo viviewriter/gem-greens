@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEM GREENS — Landscaping & Plants</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --deep: #0f1f0f;
+    --moss: #2d5a27;
+    --sage: #6b8f5e;
+    --mint: #a8c5a0;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --light: #eef5ec;
+    --white: #fafdf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--forest);
+    overflow-x: hidden;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,253,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(107,143,94,0.2);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; letter-spacing: 0.15em;
+    color: var(--forest);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--forest);
+    font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--moss); }
+  .nav-actions { display: flex; align-items: center; gap: 20px; }
+  .nav-cart {
+    background: var(--forest); color: var(--cream);
+    border: none; padding: 10px 22px; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cart:hover { background: var(--moss); }
+
+  /* ——— HERO ——— */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .hero-badge::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--cream); letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-title em { color: var(--mint); font-style: italic; }
+  .hero-desc {
+    color: rgba(245,240,232,0.6); font-size: 0.95rem;
+    font-weight: 300; line-height: 1.8; max-width: 400px;
+    margin-bottom: 48px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    padding: 14px 36px; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    transition: all 0.25s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #e0bc6a; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    padding: 13px 36px; border: 1px solid rgba(245,240,232,0.3); cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.25s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--mint); color: var(--mint); }
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-img-grid {
+    position: absolute; inset: 0;
+    display: grid; grid-template-rows: 1fr 1fr; gap: 4px;
+  }
+  .hero-img-grid div {
+    background-size: cover; background-position: center;
+    transition: transform 6s ease;
+  }
+  .hero-img-1 {
+    background-image: linear-gradient(135deg, #1a4a1a 0%, #2d5a27 40%, #4a8a40 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; opacity: 0.9;
+  }
+  .hero-img-2 {
+    background: linear-gradient(135deg, #0f2a0f 0%, #1a4a1a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 80px;
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(245,240,232,0.4); font-size: 0.7rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    animation: bounce 2.5s infinite;
+  }
+  .hero-scroll::after {
+    content: ''; width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(245,240,232,0.4), transparent);
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ——— CATEGORIES ——— */
+  .categories {
+    padding: 100px 80px;
+    background: var(--white);
+  }
+  .section-header {
+    text-align: center; margin-bottom: 60px;
+  }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage); font-weight: 400; margin-bottom: 14px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--forest); line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--moss); }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .cat-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 3/4;
+    transition: transform 0.4s;
+  }
+  .cat-card:hover { transform: translateY(-6px); }
+  .cat-card:hover .cat-bg { transform: scale(1.05); }
+  .cat-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .cat-card:nth-child(1) .cat-bg { background: linear-gradient(160deg, #1a4a2a 0%, #2d6b3a 50%, #4a9450 100%); }
+  .cat-card:nth-child(2) .cat-bg { background: linear-gradient(160deg, #2a4a1a 0%, #4a6b2d 50%, #7a9450 100%); }
+  .cat-card:nth-child(3) .cat-bg { background: linear-gradient(160deg, #1a2e1a 0%, #2a5a2a 50%, #3d7a3d 100%); }
+  .cat-card:nth-child(4) .cat-bg { background: linear-gradient(160deg, #0f2a1a 0%, #1a4a2a 50%, #2d6b3a 100%); }
+  .cat-emoji {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%);
+    font-size: 4.5rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,31,15,0.9) 0%, transparent 60%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px 24px;
+  }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .cat-count { font-size: 0.72rem; color: var(--mint); letter-spacing: 0.1em; }
+  .cat-arrow {
+    position: absolute; top: 20px; right: 20px;
+    width: 36px; height: 36px; border: 1px solid rgba(245,240,232,0.3);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--cream); font-size: 1rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .cat-card:hover .cat-arrow { opacity: 1; }
+
+  /* ——— FEATURED PRODUCTS ——— */
+  .products { padding: 80px 80px 100px; background: var(--light); }
+  .products-tabs {
+    display: flex; gap: 0; margin-bottom: 50px; border-bottom: 1px solid rgba(107,143,94,0.25);
+  }
+  .tab {
+    padding: 14px 28px; border: none; background: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .tab.active { color: var(--forest); border-bottom-color: var(--gold); }
+  .tab:hover:not(.active) { color: var(--moss); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+  }
+  .product-card {
+    background: var(--white); overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover { box-shadow: 0 16px 48px rgba(26,46,26,0.12); transform: translateY(-4px); }
+  .product-img {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .p1 .product-img { background: linear-gradient(135deg, #e8f5e0, #c5e0b8); }
+  .p2 .product-img { background: linear-gradient(135deg, #e0f0e8, #b8d5c5); }
+  .p3 .product-img { background: linear-gradient(135deg, #f0ede0, #ddd4b8); }
+  .p4 .product-img { background: linear-gradient(135deg, #e8ede0, #c8d4b8); }
+  .p5 .product-img { background: linear-gradient(135deg, #e0e8f0, #b8c5d5); }
+  .p6 .product-img { background: linear-gradient(135deg, #f0e8e0, #d5c5b8); }
+  .p7 .product-img { background: linear-gradient(135deg, #e8f0e0, #c5d4b8); }
+  .p8 .product-img { background: linear-gradient(135deg, #e0ede8, #b8d0c5); }
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    padding: 4px 10px; font-size: 0.62rem; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500;
+  }
+  .badge-natural { background: var(--moss); color: var(--cream); }
+  .badge-artificial { background: var(--gold); color: var(--deep); }
+  .badge-grass { background: var(--forest); color: var(--mint); }
+  .badge-landscape { background: var(--sage); color: var(--white); }
+  .product-info { padding: 18px 20px 22px; }
+  .product-category {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 6px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400; color: var(--forest);
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px;
+  }
+  .product-price {
+    font-size: 1rem; font-weight: 500; color: var(--forest);
+  }
+  .product-price span { font-size: 0.72rem; color: var(--sage); font-weight: 300; }
+  .add-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--forest); color: var(--cream); border: none;
+    font-size: 1.2rem; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; transition: background 0.2s, transform 0.15s;
+  }
+  .add-btn:hover { background: var(--moss); transform: scale(1.1); }
+  .product-stars { font-size: 0.7rem; color: var(--gold); }
+
+  /* ——— GRASS SECTION ——— */
+  .grass-section {
+    padding: 100px 80px;
+    background: var(--forest);
+    position: relative; overflow: hidden;
+  }
+  .grass-bg {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+    opacity: 0.08;
+    background: repeating-linear-gradient(
+      to right,
+      transparent, transparent 8px,
+      #6b8f5e 8px, #6b8f5e 10px
+    );
+    transform: skewY(-2deg);
+  }
+  .grass-section .section-title { color: var(--cream); }
+  .grass-section .section-label { color: var(--mint); }
+  .grass-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    margin-top: 60px;
+  }
+  .grass-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(168,197,160,0.15);
+    padding: 36px 28px;
+    transition: all 0.3s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .grass-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0);
+    transition: transform 0.3s; transform-origin: left;
+  }
+  .grass-card:hover::before { transform: scaleX(1); }
+  .grass-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+  .grass-icon { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+  .grass-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .grass-desc { color: rgba(168,197,160,0.7); font-size: 0.85rem; line-height: 1.7; font-weight: 300; }
+  .grass-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .grass-tag {
+    padding: 4px 12px; border: 1px solid rgba(168,197,160,0.25);
+    font-size: 0.65rem; letter-spacing: 0.12em; color: var(--mint);
+    text-transform: uppercase;
+  }
+  .grass-price {
+    margin-top: 20px; font-size: 1.1rem; font-weight: 500; color: var(--gold);
+  }
+  .grass-price span { font-size: 0.75rem; color: rgba(168,197,160,0.6); font-weight: 300; }
+
+  /* ——— LANDSCAPING SERVICES ——— */
+  .services { padding: 100px 80px; background: var(--white); }
+  .services-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px;
+    margin-top: 60px;
+  }
+  .service-card-large {
+    background: var(--forest);
+    padding: 52px 44px;
+    position: relative; overflow: hidden;
+  }
+  .service-card-large .svc-emoji { font-size: 4rem; margin-bottom: 24px; display: block; }
+  .service-card-large h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--cream);
+    margin-bottom: 14px; line-height: 1.2;
+  }
+  .service-card-large p { color: rgba(245,240,232,0.6); font-size: 0.88rem; line-height: 1.8; }
+  .service-card-large .learn-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none; margin-top: 28px;
+    transition: gap 0.2s;
+  }
+  .service-card-large .learn-link:hover { gap: 14px; }
+  .service-stack { display: flex; flex-direction: column; gap: 28px; }
+  .service-card-sm {
+    background: var(--light);
+    padding: 28px; flex: 1; cursor: pointer;
+    border-left: 3px solid var(--sage);
+    transition: all 0.25s;
+  }
+  .service-card-sm:hover { border-left-color: var(--gold); background: var(--cream); transform: translateX(4px); }
+  .service-card-sm .svc-emoji { font-size: 2rem; margin-bottom: 12px; display: block; }
+  .service-card-sm h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--forest); margin-bottom: 8px;
+  }
+  .service-card-sm p { color: var(--sage); font-size: 0.82rem; line-height: 1.6; font-weight: 300; }
+  .service-card-sm .svc-price {
+    margin-top: 12px; font-weight: 500; color: var(--forest); font-size: 0.9rem;
+  }
+
+  /* ——— TESTIMONIALS ——— */
+  .testimonials { padding: 100px 80px; background: var(--cream); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    margin-top: 60px;
+  }
+  .testimonial-card { padding: 36px 30px; background: var(--white); }
+  .testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 20px; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic; color: var(--forest);
+    line-height: 1.7; margin-bottom: 24px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .av1 { background: linear-gradient(135deg, #c5e0b8, #6b8f5e); }
+  .av2 { background: linear-gradient(135deg, #ddd4b8, #c9a84c); }
+  .av3 { background: linear-gradient(135deg, #b8d5c5, #2d5a27); }
+  .author-name { font-weight: 500; font-size: 0.9rem; color: var(--forest); }
+  .author-loc { font-size: 0.72rem; color: var(--sage); }
+
+  /* ——— NEWSLETTER ——— */
+  .newsletter {
+    padding: 90px 80px;
+    background: var(--deep);
+    display: flex; align-items: center; justify-content: space-between; gap: 60px;
+  }
+  .newsletter-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 300;
+    color: var(--cream); line-height: 1.2; margin-bottom: 12px;
+  }
+  .newsletter-text p { color: rgba(245,240,232,0.5); font-size: 0.88rem; max-width: 400px; }
+  .newsletter-form { display: flex; gap: 0; flex-shrink: 0; }
+  .newsletter-input {
+    padding: 14px 24px; border: 1px solid rgba(245,240,232,0.15);
+    background: rgba(255,255,255,0.04); color: var(--cream);
+    font-family: 'Jost', sans-serif; font-size: 0.85rem; width: 280px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .newsletter-input::placeholder { color: rgba(245,240,232,0.3); }
+  .newsletter-input:focus { border-color: var(--sage); }
+  .newsletter-btn {
+    padding: 14px 28px; background: var(--gold); color: var(--deep);
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; transition: background 0.2s;
+  }
+  .newsletter-btn:hover { background: #e0bc6a; }
+
+  /* ——— FOOTER ——— */
+  footer {
+    background: var(--forest);
+    padding: 70px 80px 40px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; padding-bottom: 50px;
+    border-bottom: 1px solid rgba(168,197,160,0.15);
+  }
+  .footer-brand .nav-logo { color: var(--cream); margin-bottom: 18px; }
+  .footer-brand p { color: rgba(168,197,160,0.6); font-size: 0.85rem; line-height: 1.8; }
+  .footer-col h5 {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mint); margin-bottom: 20px; font-weight: 400;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: rgba(245,240,232,0.5); text-decoration: none;
+    font-size: 0.85rem; font-weight: 300; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    padding-top: 30px; display: flex;
+    align-items: center; justify-content: space-between;
+  }
+  .footer-bottom p { color: rgba(168,197,160,0.4); font-size: 0.75rem; }
+  .social-links { display: flex; gap: 16px; }
+  .social-link {
+    width: 36px; height: 36px; border: 1px solid rgba(168,197,160,0.2);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 0.9rem;
+    transition: all 0.2s; color: rgba(168,197,160,0.5);
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ——— CART SIDEBAR ——— */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(15,31,15,0.5);
+    z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; right: -420px; top: 0; bottom: 0; width: 400px;
+    background: var(--white); z-index: 201; padding: 40px 36px;
+    transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 36px; padding-bottom: 20px;
+    border-bottom: 1px solid rgba(107,143,94,0.2);
+  }
+  .cart-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--forest);
+  }
+  .cart-close {
+    background: none; border: none; font-size: 1.5rem; cursor: pointer;
+    color: var(--sage); transition: color 0.2s;
+  }
+  .cart-close:hover { color: var(--forest); }
+  .cart-item {
+    display: flex; gap: 16px; padding: 18px 0;
+    border-bottom: 1px solid rgba(107,143,94,0.1);
+  }
+  .cart-item-img {
+    width: 70px; height: 70px; font-size: 2.5rem;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px; flex-shrink: 0;
+  }
+  .ci1 { background: linear-gradient(135deg, #e8f5e0, #c5e0b8); }
+  .ci2 { background: linear-gradient(135deg, #e0f0e8, #b8d5c5); }
+  .cart-item-info { flex: 1; }
+  .cart-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--forest); margin-bottom: 4px;
+  }
+  .cart-item-price { font-size: 0.85rem; color: var(--sage); }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px;
+  }
+  .qty-btn {
+    width: 24px; height: 24px; border: 1px solid rgba(107,143,94,0.3);
+    background: none; cursor: pointer; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; color: var(--forest);
+  }
+  .qty-btn:hover { background: var(--forest); color: var(--cream); }
+  .qty-num { font-size: 0.85rem; min-width: 20px; text-align: center; }
+  .cart-total {
+    margin-top: 28px; padding-top: 20px;
+    border-top: 1px solid rgba(107,143,94,0.2);
+  }
+  .cart-total-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; color: var(--sage); margin-bottom: 10px;
+  }
+  .cart-total-row.final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--forest); font-weight: 400; margin-top: 14px;
+  }
+  .checkout-btn {
+    width: 100%; padding: 16px; background: var(--forest); color: var(--cream);
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-top: 24px; transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: var(--moss); }
+
+  /* ——— TOAST ——— */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--forest); color: var(--cream);
+    padding: 14px 28px; font-size: 0.82rem; letter-spacing: 0.08em;
+    opacity: 0; pointer-events: none; z-index: 999;
+    transition: all 0.35s; border-left: 3px solid var(--gold);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ——— ANIMATIONS ——— */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1100px) {
+    nav { padding: 18px 30px; }
+    .hero-left { padding: 60px 30px 60px 40px; }
+    .categories, .products, .grass-section, .services, .testimonials, .newsletter, footer { padding-left: 40px; padding-right: 40px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">🌿 GEM <span>GREENS</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#grass">Grass Types</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cart" onclick="openCart()">🛒 Cart (<span id="cart-count">2</span>)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Premium Landscaping & Plants</div>
+    <h1 class="hero-title">Bring Nature<br><em>Home.</em><br>Live Beautifully.</h1>
+    <p class="hero-desc">Curated natural and artificial plants, premium grass varieties, and bespoke landscaping solutions — inspired by the refined elegance of gem-quality living.</p>
+    <div class="hero-ctas">
+      <a href="#categories" class="btn-primary">Shop Collection</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img-1">🌳</div>
+      <div class="hero-img-2">🏡</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <span class="section-label">Browse by Category</span>
+    <h2 class="section-title">Explore Our <em>Collections</em></h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card fade-up" onclick="filterProducts('natural')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">🌿</div>
+      <div class="cat-overlay">
+        <div class="cat-name">Natural Plants</div>
+        <div class="cat-count">48 varieties available</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card fade-up" style="transition-delay:0.1s" onclick="filterProducts('artificial')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">🌸</div>
+      <div class="cat-overlay">
+        <div class="cat-name">Artificial Plants</div>
+        <div class="cat-count">62 styles in stock</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card fade-up" style="transition-delay:0.2s" onclick="filterProducts('grass')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">🌾</div>
+      <div class="cat-overlay">
+        <div class="cat-name">Grass Types</div>
+        <div class="cat-count">12 premium varieties</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card fade-up" style="transition-delay:0.3s" onclick="filterProducts('landscape')">
+      <div class="cat-bg"></div>
+      <div class="cat-emoji">🏡</div>
+      <div class="cat-overlay">
+        <div class="cat-name">Landscaping</div>
+        <div class="cat-count">Design & installation</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <span class="section-label">Featured Products</span>
+    <h2 class="section-title">Shop Our <em>Best Sellers</em></h2>
+  </div>
+  <div class="products-tabs">
+    <button class="tab active" onclick="filterProducts('all', this)">All</button>
+    <button class="tab" onclick="filterProducts('natural', this)">Natural Plants</button>
+    <button class="tab" onclick="filterProducts('artificial', this)">Artificial Plants</button>
+    <button class="tab" onclick="filterProducts('grass', this)">Grass Types</button>
+    <button class="tab" onclick="filterProducts('landscape', this)">Landscaping</button>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <div class="product-card p1 fade-up" data-cat="natural">
+      <div class="product-img">
+        🌿
+        <div class="product-badge badge-natural">Natural</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Indoor Plant</div>
+        <div class="product-name">Monstera Deliciosa</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-footer">
+          <div class="product-price">$45.00 <span>/ plant</span></div>
+          <button class="add-btn" onclick="addToCart('Monstera Deliciosa', 45)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p2 fade-up" data-cat="natural" style="transition-delay:0.08s">
+      <div class="product-img">
+        🌱
+        <div class="product-badge badge-natural">Natural</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Outdoor Plant</div>
+        <div class="product-name">Peace Lily Premium</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-footer">
+          <div class="product-price">$38.00 <span>/ plant</span></div>
+          <button class="add-btn" onclick="addToCart('Peace Lily Premium', 38)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p3 fade-up" data-cat="artificial" style="transition-delay:0.16s">
+      <div class="product-img" style="background:linear-gradient(135deg,#f0ede0,#ddd4b8)">
+        🌴
+        <div class="product-badge badge-artificial">Artificial</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Indoor Décor</div>
+        <div class="product-name">Silk Palm Tree</div>
+        <div class="product-stars">★★★★☆</div>
+        <div class="product-footer">
+          <div class="product-price">$120.00 <span>/ unit</span></div>
+          <button class="add-btn" onclick="addToCart('Silk Palm Tree', 120)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p4 fade-up" data-cat="artificial" style="transition-delay:0.24s">
+      <div class="product-img" style="background:linear-gradient(135deg,#e8ede0,#c8d4b8)">
+        🌺
+        <div class="product-badge badge-artificial">Artificial</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Floral Décor</div>
+        <div class="product-name">Bougainvillea Faux Vine</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-footer">
+          <div class="product-price">$85.00 <span>/ 2m</span></div>
+          <button class="add-btn" onclick="addToCart('Bougainvillea Faux Vine', 85)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p5 fade-up" data-cat="grass" style="transition-delay:0.08s">
+      <div class="product-img" style="background:linear-gradient(135deg,#e0e8f0,#b8c5d5)">
+        🌾
+        <div class="product-badge badge-grass">Grass</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Lawn Grass</div>
+        <div class="product-name">Bermuda Premium Sod</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-footer">
+          <div class="product-price">$1.20 <span>/ sq ft</span></div>
+          <button class="add-btn" onclick="addToCart('Bermuda Premium Sod', 1.20)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p6 fade-up" data-cat="grass" style="transition-delay:0.16s">
+      <div class="product-img" style="background:linear-gradient(135deg,#f0e8e0,#d5c5b8)">
+        🌿
+        <div class="product-badge badge-grass">Grass</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Ornamental</div>
+        <div class="product-name">Pampas Grass Clusters</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-footer">
+          <div class="product-price">$28.00 <span>/ bundle</span></div>
+          <button class="add-btn" onclick="addToCart('Pampas Grass Clusters', 28)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p7 fade-up" data-cat="landscape" style="transition-delay:0.24s">
+      <div class="product-img" style="background:linear-gradient(135deg,#e8f0e0,#c5d4b8)">
+        🏡
+        <div class="product-badge badge-landscape">Service</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Garden Design</div>
+        <div class="product-name">Full Garden Makeover</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-footer">
+          <div class="product-price">$850.00 <span>/ package</span></div>
+          <button class="add-btn" onclick="addToCart('Full Garden Makeover', 850)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p8 fade-up" data-cat="natural" style="transition-delay:0.32s">
+      <div class="product-img" style="background:linear-gradient(135deg,#e0ede8,#b8d0c5)">
+        🌵
+        <div class="product-badge badge-natural">Natural</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Succulent</div>
+        <div class="product-name">Desert Rose Cactus</div>
+        <div class="product-stars">★★★★☆</div>
+        <div class="product-footer">
+          <div class="product-price">$22.00 <span>/ plant</span></div>
+          <button class="add-btn" onclick="addToCart('Desert Rose Cactus', 22)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRASS TYPES -->
+<section class="grass-section" id="grass">
+  <div class="grass-bg"></div>
+  <div class="section-header">
+    <span class="section-label">Premium Grass Varieties</span>
+    <h2 class="section-title">Find Your <em>Perfect Lawn</em></h2>
+  </div>
+  <div class="grass-grid">
+    <div class="grass-card fade-up">
+      <span class="grass-icon">🌾</span>
+      <div class="grass-name">Bermuda Grass</div>
+      <p class="grass-desc">The gold standard for tropical and subtropical lawns. Dense, durable, and vibrantly green year-round in warm climates.</p>
+      <div class="grass-tags">
+        <span class="grass-tag">Full Sun</span>
+        <span class="grass-tag">High Traffic</span>
+        <span class="grass-tag">Warm Season</span>
+      </div>
+      <div class="grass-price">From $1.20 <span>/ sq ft</span></div>
+    </div>
+    <div class="grass-card fade-up" style="transition-delay:0.1s">
+      <span class="grass-icon">🌿</span>
+      <div class="grass-name">Zoysia Grass</div>
+      <p class="grass-desc">Luxuriously soft underfoot with an emerald carpet look. Slow-growing, low maintenance, and incredibly resilient.</p>
+      <div class="grass-tags">
+        <span class="grass-tag">Shade Tolerant</span>
+        <span class="grass-tag">Drought Resistant</span>
+        <span class="grass-tag">Soft Texture</span>
+      </div>
+      <div class="grass-price">From $1.45 <span>/ sq ft</span></div>
+    </div>
+    <div class="grass-card fade-up" style="transition-delay:0.2s">
+      <span class="grass-icon">🌱</span>
+      <div class="grass-name">St. Augustine</div>
+      <p class="grass-desc">Broad bladed, lush, and thrives in the coastal heat. The top choice for large estate lawns and luxury properties.</p>
+      <div class="grass-tags">
+        <span class="grass-tag">Coastal</span>
+        <span class="grass-tag">Wide Blade</span>
+        <span class="grass-tag">Dense Cover</span>
+      </div>
+      <div class="grass-price">From $0.95 <span>/ sq ft</span></div>
+    </div>
+    <div class="grass-card fade-up" style="transition-delay:0.05s">
+      <span class="grass-icon">🍃</span>
+      <div class="grass-name">Centipede Grass</div>
+      <p class="grass-desc">Minimal care, maximum charm. A low-maintenance variety that thrives in sandy, acidic soils with minimal watering.</p>
+      <div class="grass-tags">
+        <span class="grass-tag">Low Maintenance</span>
+        <span class="grass-tag">Sandy Soil</span>
+        <span class="grass-tag">Heat Tolerant</span>
+      </div>
+      <div class="grass-price">From $0.85 <span>/ sq ft</span></div>
+    </div>
+    <div class="grass-card fade-up" style="transition-delay:0.15s">
+      <span class="grass-icon">☘️</span>
+      <div class="grass-name">Buffalo Grass</div>
+      <p class="grass-desc">Native, eco-friendly, and incredibly drought-tolerant. A fine-bladed, silver-green variety perfect for arid environments.</p>
+      <div class="grass-tags">
+        <span class="grass-tag">Eco Friendly</span>
+        <span class="grass-tag">Drought Proof</span>
+        <span class="grass-tag">Native</span>
+      </div>
+      <div class="grass-price">From $1.10 <span>/ sq ft</span></div>
+    </div>
+    <div class="grass-card fade-up" style="transition-delay:0.25s">
+      <span class="grass-icon">🌾</span>
+      <div class="grass-name">Artificial Turf</div>
+      <p class="grass-desc">Ultra-realistic synthetic turf — evergreen, zero maintenance, pet-friendly, and perfect for pools, rooftops, and patios.</p>
+      <div class="grass-tags">
+        <span class="grass-tag">Zero Maintenance</span>
+        <span class="grass-tag">All-Year Green</span>
+        <span class="grass-tag">Pet Safe</span>
+      </div>
+      <div class="grass-price">From $2.50 <span>/ sq ft</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-label">Expert Services</span>
+    <h2 class="section-title">Transform Your <em>Outdoor Space</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card-large">
+      <span class="svc-emoji">🌳</span>
+      <h3>Complete Landscape Design</h3>
+      <p>From concept to creation — our expert landscapers work with you to design, plant, and maintain the garden of your dreams. Every project is a bespoke gem.</p>
+      <a href="#contact" class="learn-link">Book Consultation →</a>
+    </div>
+    <div class="service-stack">
+      <div class="service-card-sm">
+        <span class="svc-emoji">✂️</span>
+        <h4>Garden Maintenance</h4>
+        <p>Weekly or monthly trimming, fertilizing, and care packages for existing gardens.</p>
+        <div class="svc-price">From $80 / visit</div>
+      </div>
+      <div class="service-card-sm">
+        <span class="svc-emoji">💧</span>
+        <h4>Irrigation Systems</h4>
+        <p>Smart drip and sprinkler system design and installation for any garden size.</p>
+        <div class="svc-price">From $350 / install</div>
+      </div>
+    </div>
+    <div class="service-stack">
+      <div class="service-card-sm">
+        <span class="svc-emoji">🪨</span>
+        <h4>Hardscaping & Paving</h4>
+        <p>Stone paths, patios, retaining walls, and decorative borders.</p>
+        <div class="svc-price">From $500 / project</div>
+      </div>
+      <div class="service-card-sm">
+        <span class="svc-emoji">🌿</span>
+        <h4>Indoor Plant Styling</h4>
+        <p>Expert interior plant arrangement and styling for homes and offices.</p>
+        <div class="svc-price">From $150 / room</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="about">
+  <div class="section-header">
+    <span class="section-label">What Clients Say</span>
+    <h2 class="section-title">Loved by <em>Home Owners</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"My garden has never looked this stunning. The team understood exactly what I wanted — a lush, gem-like retreat in my backyard."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar av1">👩</div>
+        <div>
+          <div class="author-name">Amira Hassan</div>
+          <div class="author-loc">Lagos, Nigeria</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up" style="transition-delay:0.1s">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The artificial plants I ordered look absolutely indistinguishable from real ones. Quality is impeccable — highly recommend!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar av2">👨</div>
+        <div>
+          <div class="author-name">David Osei</div>
+          <div class="author-loc">Accra, Ghana</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up" style="transition-delay:0.2s">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"From the Bermuda sod to the full garden makeover package — every detail was perfect. Our home feels like a five-star resort now."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar av3">👩</div>
+        <div>
+          <div class="author-name">Fatima Al-Rashid</div>
+          <div class="author-loc">Dubai, UAE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="newsletter-text">
+    <h2>Join the GEM GREENS<br>Community</h2>
+    <p>Get seasonal plant care tips, exclusive offers, and new arrivals straight to your inbox.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn" onclick="subscribe()">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">🌿 GEM <span style="color:var(--gold)">GREENS</span></div>
+      <p>Premium plants, grass varieties, and landscaping services crafted for elevated living. Inspired by the gem_homes aesthetic — beauty in every leaf.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">Natural Plants</a></li>
+        <li><a href="#">Artificial Plants</a></li>
+        <li><a href="#">Grass Types</a></li>
+        <li><a href="#">Landscaping</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Garden Design</a></li>
+        <li><a href="#">Maintenance</a></li>
+        <li><a href="#">Irrigation</a></li>
+        <li><a href="#">Hardscaping</a></li>
+        <li><a href="#">Plant Styling</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Gem Greens. All rights reserved. Inspired by @gem_homes_</p>
+    <div class="social-links">
+      <a href="#" class="social-link">📸</a>
+      <a href="#" class="social-link">🐦</a>
+      <a href="#" class="social-link">📘</a>
+      <a href="#" class="social-link">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title">Your Cart</div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cart-items">
+    <div class="cart-item">
+      <div class="cart-item-img ci1">🌿</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">Monstera Deliciosa</div>
+        <div class="cart-item-price">$45.00</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-img ci2">🌴</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">Silk Palm Tree</div>
+        <div class="cart-item-price">$120.00</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cart-total">
+    <div class="cart-total-row"><span>Subtotal</span><span>$165.00</span></div>
+    <div class="cart-total-row"><span>Shipping</span><span>Free</span></div>
+    <div class="cart-total-row final"><span>Total</span><span id="cart-total-price">$165.00</span></div>
+  </div>
+  <button class="checkout-btn">Proceed to Checkout →</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Cart
+  let cartCount = 2;
+  let cartTotal = 165;
+
+  function openCart() {
+    document.getElementById('cart-overlay').classList.add('open');
+    document.getElementById('cart-sidebar').classList.add('open');
+  }
+  function closeCart() {
+    document.getElementById('cart-overlay').classList.remove('open');
+    document.getElementById('cart-sidebar').classList.remove('open');
+  }
+  function addToCart(name, price) {
+    cartCount++;
+    cartTotal += price;
+    document.getElementById('cart-count').textContent = cartCount;
+    document.getElementById('cart-total-price').textContent = '$' + cartTotal.toFixed(2);
+    showToast('✓ ' + name + ' added to cart');
+  }
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Product filter
+  function filterProducts(cat, btn) {
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach(c => {
+      if (cat === 'all' || c.dataset.cat === cat) {
+        c.style.display = '';
+        c.style.opacity = '1';
+      } else {
+        c.style.display = 'none';
+      }
+    });
+    if (btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Newsletter
+  function subscribe() {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value.includes('@')) {
+      showToast('🌿 Welcome to the GEM GREENS family!');
+      input.value = '';
+    } else {
+      showToast('Please enter a valid email address');
+    }
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
